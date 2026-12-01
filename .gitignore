@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original video masters (too large for GitHub; the site uses web copies in public/videos/reels)
+/originals/
