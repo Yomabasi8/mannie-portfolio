@@ -2,14 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import SectionHeading from "./SectionHeading";
 
-const phoneOffsets = ["sm:mt-0", "sm:mt-14", "sm:mt-28", "sm:mt-44"];
+type Audiogram = { title: string; show: string; src: string; objectFit: "cover" | "contain" };
 
-const videos = [
-  { src: "/videos/Instagram Wave Productions Teaser.mp4", objectFit: "cover", objectPosition: "center" },
-  { src: "/videos/IITY Podcast Audiogram Introduction.mp4", objectFit: "contain", objectPosition: "center" },
-  { src: "/videos/MDR 391 - Jamie Dykstra Audiogram.mp4", objectFit: "cover", objectPosition: "center" },
-  { src: "/videos/S2 E6 Snippet.mp4", objectFit: "cover", objectPosition: "center" },
+// "contain" letterboxes non-vertical videos over a blurred copy of themselves.
+const audiograms: Audiogram[] = [
+  { title: "GOATs Only", show: "Audiogram", src: "/videos/2 GOATS ONLY Audiogram.mp4", objectFit: "cover" },
+  { title: "Jamie Dykstra", show: "Million Dollar Relationships · Ep. 391", src: "/videos/MDR 391 - Jamie Dykstra Audiogram.mp4", objectFit: "cover" },
+  { title: "Emily Ransone", show: "The Unity Rock Podcast · S2 E8", src: "/videos/TURP S2 E8 - Emily Ransone Audiogram.mp4", objectFit: "contain" },
+  { title: "Podcast Introduction", show: "IITY Podcast", src: "/videos/IITY Podcast Audiogram Introduction.mp4", objectFit: "contain" },
+  { title: "Wave Productions Teaser", show: "Instagram", src: "/videos/Instagram Wave Productions Teaser.mp4", objectFit: "cover" },
+  { title: "Episode Snippet", show: "S2 E6", src: "/videos/S2 E6 Snippet.mp4", objectFit: "cover" },
 ];
 
 function PlayIcon() {
@@ -36,6 +40,7 @@ function PhoneFrame({
   isPlaying,
   onToggle,
   videoRef,
+  onPause,
 }: {
   videoSrc: string;
   objectFit?: string;
@@ -43,6 +48,7 @@ function PhoneFrame({
   isPlaying: boolean;
   onToggle: () => void;
   videoRef: (el: HTMLVideoElement | null) => void;
+  onPause?: () => void;
 }) {
   const bgVideoRef = useRef<HTMLVideoElement | null>(null);
   const showBlurBg = objectFit === "contain";
@@ -75,7 +81,7 @@ function PhoneFrame({
             loop
             playsInline
             muted
-            preload="auto"
+            preload="metadata"
             className="absolute inset-0 w-full h-full object-cover scale-110 blur-lg"
           />
         )}
@@ -84,7 +90,8 @@ function PhoneFrame({
           src={videoSrc}
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
+          onPause={onPause}
           className="absolute inset-0 w-full h-full"
           style={{ objectFit: objectFit as "cover" | "contain", objectPosition }}
         />
@@ -103,16 +110,33 @@ function PhoneFrame({
   );
 }
 
-export default function FeaturedAudiograms() {
+function Arrow({ dir, onClick }: { dir: "prev" | "next"; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={dir === "prev" ? "Previous audiogram" : "Next audiogram"}
+      className="w-11 h-11 shrink-0 rounded-full bg-white text-brand-navy border-2 border-brand-black-dark shadow-[3px_3px_0px_0px_#060606] flex items-center justify-center cursor-pointer hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_#060606] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all duration-150"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+        <polyline points={dir === "prev" ? "15 18 9 12 15 6" : "9 18 15 12 9 6"} />
+      </svg>
+    </button>
+  );
+}
+
+export default function FeaturedAudiograms({ index }: { index: number }) {
+  const count = audiograms.length;
+  const [active, setActive] = useState(0);
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
-  const rowRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const touchX = useRef<number | null>(null);
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
-    const el = rowRef.current;
+    const el = stageRef.current;
     if (!el) return;
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -126,58 +150,144 @@ export default function FeaturedAudiograms() {
     return () => observer.disconnect();
   }, []);
 
-  const togglePlay = (index: number) => {
-    const video = videoRefs.current[index];
-    if (!video) return;
+  const select = (i: number) => {
+    const next = (i + count) % count;
+    if (playingIndex !== null && playingIndex !== next) {
+      videoRefs.current[playingIndex]?.pause();
+      setPlayingIndex(null);
+    }
+    setActive(next);
+  };
 
-    if (playingIndex === index) {
+  const togglePlay = (i: number) => {
+    const video = videoRefs.current[i];
+    if (!video) return;
+    if (playingIndex === i) {
       video.pause();
       setPlayingIndex(null);
       return;
     }
-
-    if (playingIndex !== null) {
-      videoRefs.current[playingIndex]?.pause();
-    }
-    video.play();
-    setPlayingIndex(index);
+    if (playingIndex !== null) videoRefs.current[playingIndex]?.pause();
+    video.play().catch(() => {});
+    setPlayingIndex(i);
   };
 
+  // Shortest circular distance from the active phone, e.g. -2..3 for six items.
+  const offsetOf = (i: number) => {
+    let d = i - active;
+    if (d > count / 2) d -= count;
+    if (d < -count / 2) d += count;
+    return d;
+  };
+
+  const current = audiograms[active];
+
   return (
-    <section className="bg-brand-bg pt-20 sm:pt-28 pb-12 sm:pb-16">
+    <section id="audiograms" className="scroll-mt-36 bg-brand-bg py-20 sm:py-28 overflow-hidden">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative inline-flex items-center">
-          <h2 className="font-bricolage text-3xl sm:text-4xl font-extrabold text-brand-black-dark tracking-tight">
-            Featured Audiograms
-          </h2>
-          <span className="absolute -right-8 sm:-right-9 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-button/20 -z-10" />
+        <SectionHeading
+          index={index}
+          label="Audiograms"
+          title="Featured Audiograms"
+          description="Explore how we bring diverse audio identities to life through high-impact visual storytelling."
+        />
+
+        {/* Coverflow stage: every phone shares one grid cell and is moved by its offset from the active one. */}
+        <div
+          ref={stageRef}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Featured audiograms"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") select(active - 1);
+            if (e.key === "ArrowRight") select(active + 1);
+          }}
+          onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            if (touchX.current === null) return;
+            const dx = e.changedTouches[0].clientX - touchX.current;
+            if (Math.abs(dx) > 40) select(active + (dx < 0 ? 1 : -1));
+            touchX.current = null;
+          }}
+          className={`relative grid place-items-center py-6 outline-none transition-[opacity,transform] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"
+          }`}
+        >
+          {/* Spinning "record" behind the active phone */}
+          <div className="[grid-area:1/1] pointer-events-none w-[88vw] max-w-[520px] aspect-square rounded-full bg-brand-button/15" aria-hidden>
+            <div className="w-full h-full rounded-full border-2 border-dashed border-brand-button/50 motion-safe:animate-[spin_30s_linear_infinite]" />
+          </div>
+
+          {audiograms.map((item, i) => {
+            const off = offsetOf(i);
+            const abs = Math.abs(off);
+            const isActive = off === 0;
+            const hidden = abs > 2;
+            return (
+              <div
+                key={item.src}
+                className={`[grid-area:1/1] w-[54vw] max-w-[250px] sm:w-[250px] transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  abs === 2 ? "max-sm:opacity-0" : ""
+                }`}
+                style={{
+                  transform: `perspective(1400px) translateX(${off * 68}%) rotateY(${-off * 22}deg) scale(${1 - abs * 0.14})`,
+                  zIndex: 10 - abs,
+                  opacity: hidden ? 0 : 1 - abs * 0.2,
+                  filter: isActive ? "none" : "saturate(0.6) brightness(0.92)",
+                  pointerEvents: hidden ? "none" : "auto",
+                }}
+                aria-hidden={!isActive}
+              >
+                <div className="relative">
+                  <PhoneFrame
+                    videoSrc={item.src}
+                    objectFit={item.objectFit}
+                    isPlaying={playingIndex === i}
+                    onToggle={() => togglePlay(i)}
+                    onPause={() => setPlayingIndex((p) => (p === i ? null : p))}
+                    videoRef={(el) => {
+                      videoRefs.current[i] = el;
+                    }}
+                  />
+                  {!isActive && (
+                    <button
+                      type="button"
+                      tabIndex={-1}
+                      onClick={() => select(i)}
+                      aria-label={`Show ${item.title}`}
+                      className="absolute inset-0 cursor-pointer"
+                    />
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
 
-        <p className="font-poppins text-base sm:text-lg text-brand-black-light max-w-xl mt-4 leading-relaxed">
-          Explore how we bring diverse audio identities to life through{" "}
-          <span className="text-brand-button">high-impact</span> visual storytelling.
-        </p>
+        {/* Caption + controls */}
+        <div className="mt-8 sm:mt-10 flex items-center justify-center gap-5 sm:gap-8">
+          <Arrow dir="prev" onClick={() => select(active - 1)} />
+          <div key={active} className="min-w-0 w-[220px] sm:w-[320px] text-center motion-safe:animate-fade-up" aria-live="polite">
+            <p className="font-jetbrains text-[11px] sm:text-xs tracking-widest uppercase text-brand-black-light/60">
+              {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")} · {current.show}
+            </p>
+            <p className="font-bricolage text-xl sm:text-2xl font-extrabold text-brand-black-dark mt-1 truncate">{current.title}</p>
+          </div>
+          <Arrow dir="next" onClick={() => select(active + 1)} />
+        </div>
 
-        <div ref={rowRef} className="flex flex-col items-center sm:flex-row sm:items-start gap-10 sm:gap-8 mt-16 sm:mt-20">
-          {phoneOffsets.map((offset, i) => (
-            <div
-              key={i}
-              className={`w-[65vw] max-w-[300px] sm:w-[19vw] sm:max-w-[220px] ${offset} transition-[opacity,transform] duration-1100 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"
+        <div className="flex justify-center gap-2 mt-5">
+          {audiograms.map((item, i) => (
+            <button
+              key={item.src}
+              type="button"
+              onClick={() => select(i)}
+              aria-label={`Go to ${item.title}`}
+              className={`h-2 rounded-full cursor-pointer transition-all duration-300 ${
+                i === active ? "w-8 bg-brand-button" : "w-2 bg-brand-black-dark/20 hover:bg-brand-black-dark/40"
               }`}
-              style={{ transitionDelay: revealed ? `${i * 220}ms` : "0ms" }}
-            >
-              <PhoneFrame
-                videoSrc={videos[i].src}
-                objectFit={videos[i].objectFit}
-                objectPosition={videos[i].objectPosition}
-                isPlaying={playingIndex === i}
-                onToggle={() => togglePlay(i)}
-                videoRef={(el) => {
-                  videoRefs.current[i] = el;
-                }}
-              />
-            </div>
+            />
           ))}
         </div>
       </div>

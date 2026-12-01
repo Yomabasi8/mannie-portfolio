@@ -55,10 +55,10 @@ export default function About() {
             Giving You the Push to Make Waves with Your Voice
           </h2>
           <p className="font-poppins text-base text-brand-black-light leading-relaxed mb-5">
-            Welcome to Wave Productions, where we take your raw audio files (WAV, MP3 & M4A) and shape them into smooth, powerful episodes. Like an ocean wave quietly building beneath the surface, your podcast already has the energy to be impactful. It just needs the right push. That&apos;s where we come in.
+            Welcome to Wave Productions, where we take your raw audio and video files and shape them into smooth, powerful episodes. Like an ocean wave quietly building beneath the surface, your podcast already has the energy to be impactful. It just needs the right push. That&apos;s where we come in.
           </p>
           <p className="font-poppins text-base text-brand-black-light leading-relaxed mb-8">
-            We take care of the editing, mixing and mastering, distribution and uploads across streaming platforms like Spotify, Apple Podcasts, and more. The finished product is an episode with clarity, and good sound quality your voice deserves.
+            We take care of audio and video editing, mixing and mastering, reels, social media designs, post scheduling, and distribution and uploads across platforms like Spotify, Apple Podcasts, YouTube, and more. The finished product is an episode with the clarity and sound quality your voice deserves, and the visibility to match.
           </p>
 
         </div>

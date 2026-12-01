@@ -61,7 +61,7 @@ export function TrackCard({
       >
         {isPlaying ? <PauseIcon /> : <PlayIcon />}
       </button>
-      <audio ref={audioRef} src={track.src} onEnded={onEnded} preload="none" />
+      <audio ref={audioRef} src={track.src} onEnded={onEnded} onPause={onEnded} preload="none" />
     </div>
   );
 }

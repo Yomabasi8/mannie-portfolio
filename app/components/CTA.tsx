@@ -1,6 +1,9 @@
 import Image from "next/image";
 
-export default function CTA() {
+const defaultDescription =
+  "Join the hundreds of podcasters amplifying their voices with Wave Productions. If you're ready for a producer who treats your show like it matters, let's work together";
+
+export default function CTA({ description = defaultDescription }: { description?: string }) {
   return (
     <section id="contact" className="bg-brand-bg py-16 sm:py-24">
       <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,14 +24,14 @@ export default function CTA() {
               <Image src="/images/Ellipse1 1.png" alt="" fill sizes="80px" className="object-contain" />
             </div>
             <h2 className="font-bricolage text-3xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight">
-              <span className="text-white sm:text-brand-black-dark">Le</span>t&apos;s Make your Podcast
+              <span className="text-white sm:text-brand-black-dark">Le</span>t&apos;s Make Your Podcast
               <br />
               Unforgettable
             </h2>
           </div>
 
           <p className="font-poppins text-white/90 max-w-2xl mx-auto mt-6 mb-8 leading-relaxed">
-            Join the hundreds of podcasters amplifying their voices with Wave Productions. If you&apos;re ready for a producer who treats your show like it matters, let&apos;s work together
+            {description}
           </p>
 
           <a

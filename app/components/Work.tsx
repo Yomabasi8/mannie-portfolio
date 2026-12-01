@@ -77,7 +77,7 @@ export default function Work() {
                 audioRef={(el) => {
                   audioRefs.current[index] = el;
                 }}
-                onEnded={() => setPlayingIndex(null)}
+                onEnded={() => setPlayingIndex((p) => (p === index ? null : p))}
               />
             </div>
           ))}

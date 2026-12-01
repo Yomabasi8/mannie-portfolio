@@ -122,8 +122,13 @@ export default function AboutHero() {
         <div className="relative z-10 pt-10 sm:pt-0 pl-6 sm:pl-16 lg:pl-24 pr-6 sm:pr-10 lg:pr-14 lg:max-w-[64%]">
           <h1 className="relative font-bricolage text-[clamp(2rem,4.6vw,4.75rem)] font-extrabold text-white leading-[1.2] whitespace-normal sm:whitespace-nowrap">
             The Podcaster{" "}
-            <span className="font-playball text-[clamp(3rem,5.8vw,6rem)] leading-none align-middle">
+            <span className="relative font-playball text-[clamp(3rem,5.8vw,6rem)] leading-none align-middle">
               behind
+              <span className="absolute left-full top-0 ml-2 sm:ml-3 rotate-6">
+                <span className="block font-jetbrains font-bold text-[10px] sm:text-xs leading-normal text-brand-black-dark bg-[#FBF6E9] rounded-full shadow-[2px_2px_0px_0px_#060606] whitespace-nowrap px-2.5 py-1 sm:px-4 sm:py-2 motion-safe:animate-image-float">
+                  Video Editor
+                </span>
+              </span>
             </span>
             <br />
             Wave Productions

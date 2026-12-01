@@ -31,6 +31,12 @@ function PhotoCard({
   );
 }
 
+const stats = [
+  { value: "6+", label: "Years of Experience" },
+  { value: "55+", label: "Unique Clients" },
+  { value: "400+", label: "Episodes" },
+];
+
 export default function AboutContent() {
   return (
     <section className="bg-brand-bg px-8 sm:px-6 lg:px-8 py-16 sm:py-24">
@@ -39,7 +45,7 @@ export default function AboutContent() {
           Meet Emmanuel Okonko
         </h2>
         <p className="font-poppins text-base sm:text-lg lg:text-xl text-brand-black-dark text-center max-w-3xl mx-auto mt-4 leading-relaxed">
-          <span className="font-bold uppercase">Producer | Audio Editor | Manager | Podcaster</span>
+          <span className="font-bold uppercase">Producer | Audio &amp; Video Editor | Podcast Manager | Podcaster</span>
         </p>
 
         <Image
@@ -62,11 +68,15 @@ export default function AboutContent() {
               <span className="absolute -right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-brand-button/20 -z-10" />
             </div>
             <p className="font-poppins text-base sm:text-lg text-brand-black-light leading-relaxed mt-5">
-              I didn&apos;t start as a podcast producer. I started as a podcaster recording episodes on my phone,
-              chasing the thrill of telling stories and having real conversations without ever showing my face.
+              I started as a podcaster, recording episodes on my phone because I loved telling stories through sound,
+              and I never had to show my face to do it. That love of audio storytelling grew into a passion for
+              production, and it&apos;s what I bring to every show I work on today.
             </p>
             <p className="font-poppins text-base sm:text-lg text-brand-black-light leading-relaxed mt-5">
-              That passion for audio storytelling is what eventually pulled me into the craft of production.
+              My work has grown with the medium. People don&apos;t just listen to podcasts anymore. They watch them on
+              YouTube, and they clip and share them as reels across social media. So I grew too; I went from cleaning up
+              audio to editing video episodes, cutting short-form clips and designing the visuals that help a show get
+              noticed.
             </p>
           </div>
         </div>
@@ -81,16 +91,35 @@ export default function AboutContent() {
               </h3>
             </div>
             <p className="font-poppins text-base sm:text-lg text-brand-black-light leading-relaxed mt-5">
-              Today, I&apos;m Emmanuel Okonko, a freelance podcast <Highlight>producer</Highlight> and manager with
-              5+ years of experience, 50+ unique clients, and 400+ episodes under my belt.
+              Today Emmanuel works as a freelance podcast <Highlight>producer</Highlight> and{" "}
+              <Highlight>manager</Highlight>, helping podcasters handle every stage of their show: planning, editing,
+              publishing and promotion.
             </p>
-            <p className="font-poppins text-base sm:text-lg text-brand-black-light leading-relaxed mt-5">
-              My background as a podcaster first gives me a perspective most <Highlight>editors</Highlight>{" "}
-              don&apos;t have: I understand what it feels like to be on the other side of the mic.
-            </p>
-            <p className="font-poppins text-base sm:text-lg text-brand-black-light leading-relaxed mt-5">
-              That shapes everything about how I approach your show. I&apos;m the <Highlight>Host</Highlight>{" "}
-              of &ldquo;The Unserious Podcast&rdquo; and &ldquo;On Record with Mannie&rdquo;.
+
+            <dl className="grid grid-cols-3 gap-3 sm:gap-4 mt-6">
+              {stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl border-2 border-brand-black-dark bg-white px-3 py-3 sm:px-4 sm:py-4 shadow-[3px_3px_0px_0px_#060606]"
+                >
+                  <dt className="sr-only">{stat.label}</dt>
+                  <dd>
+                    <span className="block font-bricolage text-2xl sm:text-3xl font-extrabold text-brand-button leading-none">
+                      {stat.value}
+                    </span>
+                    <span className="block font-jetbrains text-[10px] sm:text-xs text-brand-black-light mt-1.5 leading-snug">
+                      {stat.label}
+                    </span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <p className="font-poppins text-base sm:text-lg text-brand-black-light leading-relaxed mt-6">
+              He&apos;s still a podcaster himself, so he knows what it feels like on both sides of the microphone, as a
+              host and as a guest. He hosts <Highlight>The Unserious Podcast</Highlight> and{" "}
+              <Highlight>On Record with Mannie</Highlight>. Every editing decision, upload, and social post is made with
+              that experience in mind.
             </p>
 
             <div className="flex items-center gap-4 mt-6">

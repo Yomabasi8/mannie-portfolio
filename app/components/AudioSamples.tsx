@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { TrackCard, type Track } from "./AudioTrackCard";
+import SectionHeading from "./SectionHeading";
 
 const blueGradient = "from-[#2546D6] to-[#0A2A6B]";
 const purpleGradient = "from-[#A21CD6] to-[#5B0E9E]";
@@ -62,7 +63,7 @@ const introTracks = makeTracks([
   "Saage Sayers Intro_mixdown",
 ]);
 
-export default function AudioSamples() {
+export default function AudioSamples({ index }: { index: number }) {
   const [playingKey, setPlayingKey] = useState<string | null>(null);
   const audioRefs = useRef<Record<string, HTMLAudioElement | null>>({});
 
@@ -83,23 +84,20 @@ export default function AudioSamples() {
     setPlayingKey(key);
   };
 
-  let globalIndex = 0;
-
   return (
-    <section className="bg-[#E8F1FD] py-20 sm:py-28">
+    <section id="audio" className="scroll-mt-36 bg-[#E8F1FD] py-20 sm:py-28">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Episodes section */}
-        <div className="mb-8 sm:mb-10">
-          <h2 className="font-bricolage text-3xl sm:text-4xl font-extrabold text-brand-black-dark tracking-tight">
-            Audio Samples
-          </h2>
-          <p className="font-poppins text-base text-brand-black-light/70 mt-1">Episodes</p>
-        </div>
+        <SectionHeading
+          index={index}
+          label="Audio"
+          title="Audio Samples"
+          description="Storytelling, interviews and conversations, edited, mixed and mastered so every voice comes through clear."
+        />
+        <p className="font-jetbrains text-sm tracking-widest uppercase text-brand-black-light/70 mb-6">Episodes</p>
 
         {episodeGroups.map((group) => {
-          const startIndex = globalIndex;
-          globalIndex += group.tracks.length;
           return (
             <div key={group.label} className="mb-12 sm:mb-16">
               <h3 className="font-bricolage text-lg sm:text-xl font-bold text-brand-black-dark mb-5 pb-2 border-b-2 border-brand-black-dark/10">
@@ -107,7 +105,7 @@ export default function AudioSamples() {
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-10 sm:gap-y-12">
                 {group.tracks.map((track, i) => {
-                  const key = `ep-${startIndex + i}`;
+                  const key = `ep-${group.label}-${i}`;
                   return (
                     <TrackCard
                       key={key}
@@ -115,7 +113,7 @@ export default function AudioSamples() {
                       isPlaying={playingKey === key}
                       onToggle={() => togglePlay(key)}
                       audioRef={(el) => { audioRefs.current[key] = el; }}
-                      onEnded={() => setPlayingKey(null)}
+                      onEnded={() => setPlayingKey((k) => (k === key ? null : k))}
                     />
                   );
                 })}
@@ -139,7 +137,7 @@ export default function AudioSamples() {
                   isPlaying={playingKey === key}
                   onToggle={() => togglePlay(key)}
                   audioRef={(el) => { audioRefs.current[key] = el; }}
-                  onEnded={() => setPlayingKey(null)}
+                  onEnded={() => setPlayingKey((k) => (k === key ? null : k))}
                 />
               );
             })}
