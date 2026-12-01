@@ -1,12 +1,26 @@
 import Image from "next/image";
+import { getPodcast } from "../data/podcasts";
 
-const clients: {
+type Client = {
   name: string;
   cover?: string;
-  description: string;
-  embedUrl: string;
-  platform: "spotify" | "apple";
-}[] = [
+  /** One string per paragraph, or a single paragraph. */
+  description: string | string[];
+  embedUrl?: string;
+  platform?: "spotify" | "apple";
+};
+
+// Newer clients reuse the cover and description from their podcast page (data/podcasts.ts).
+function fromPodcast(slug: string): Client {
+  const podcast = getPodcast(slug);
+  if (!podcast) throw new Error(`Unknown podcast: ${slug}`);
+  return { name: podcast.name, cover: podcast.cover, description: podcast.description ?? [] };
+}
+
+const clients: Client[] = [
+  fromPodcast("goats-only"),
+  fromPodcast("makit-make-sense"),
+  fromPodcast("we-making-changes"),
   {
     name: "The Unity Rock Podcast",
     cover: "/images/TUR.png",
@@ -95,7 +109,7 @@ export default function ClientShowcase() {
                         className="object-cover"
                       />
                     </div>
-                  ) : client.platform === "apple" ? (
+                  ) : !client.embedUrl ? null : client.platform === "apple" ? (
                     <iframe
                       src={client.embedUrl}
                       title={`${client.name} on Apple Podcasts`}
@@ -120,10 +134,12 @@ export default function ClientShowcase() {
                 </div>
 
                 {/* Description */}
-                <div className="flex-1 p-6 sm:p-8 flex items-center">
-                  <p className="font-poppins text-sm sm:text-base text-brand-black-light leading-relaxed">
-                    {client.description}
-                  </p>
+                <div className="flex-1 p-6 sm:p-8 flex flex-col justify-center gap-4">
+                  {[client.description].flat().map((paragraph) => (
+                    <p key={paragraph} className="font-poppins text-sm sm:text-base text-brand-black-light leading-relaxed">
+                      {paragraph}
+                    </p>
+                  ))}
                 </div>
               </div>
             </div>
