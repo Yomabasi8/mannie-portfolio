@@ -21,20 +21,28 @@ function makeTracks(inputs: TrackInput[]): Track[] {
   });
 }
 
+// New, numbered files come first in the client's order; the earlier samples follow in their original groups.
 const episodeGroups = [
+  {
+    label: "Full Episode Samples",
+    tracks: makeTracks([
+      { title: "The Game Nobody Owned_mixdown", file: "1 The Game Nobody Owned_mixdown.mp3" },
+      { title: "Who Owns a Virtual Person_mixdown", file: "2 Who Owns a Virtual Person_mixdown.mp3" },
+      { title: "Africa Thesis E1_mixdown", file: "4 Africa Thesis E1_mixdown.mp3" },
+      { title: "TURP E6 - Jill Young_mixdown", file: "5 TURP E6 - Jill Young_mixdown.mp3" },
+      { title: "LTAI - E1_mixdown", file: "9 LTAI - E1_mixdown.mp3" },
+    ]),
+  },
   {
     label: "Storytelling Episode Samples",
     tracks: makeTracks([
-      "The Game Nobody Owned_mixdown",
       "Heartbeats of Kigali S1E2_mixdown",
       "Heartbeats of Kigali S1E1_mixdown",
-      "Who Owns a Virtual Person_mixdown",
     ]),
   },
   {
     label: "Interview-style Episode Samples",
     tracks: makeTracks([
-      "TURP E6 - Jill Young_mixdown",
       "MDR 391 - Jamie Dykstra_mixdown",
     ]),
   },
@@ -53,11 +61,14 @@ const episodeGroups = [
 ];
 
 const introTracks = makeTracks([
+  { title: "Makit Make Sense - S3 Trailer", file: "7 Makit Make Sense - S3 Trailer_01.mp3" },
+  { title: "The Purple Circle Intro_mixdown", file: "8 The Purple Circle Intro_mixdown.mp3" },
+  "LTAI Intro_mixdown",
   "TMIB Podcast Outro_mixdown",
   "CJBL Pod Intro_mixdown",
   "TMIB Podcast Intro_mixdown",
   { title: "Excitebrites Podcast Outro_mixdown", file: "Excitebrites Podcast Outro_mixdown.wav" },
-  { title: "Black Family Therapy EP2 Trailer_mixdown", file: "Black Family Therapy EP2 Trailer_mixdown.mp3" },
+  "Black Family Therapy EP2 Trailer_mixdown",
   "TMIB Podcast Trailer_mixdown",
   { title: "MidLifeCrisis TrailerE3_mixdown", file: "MidLifeCrisis TrailerE3_mixdown.wav" },
   "Saage Sayers Intro_mixdown",
