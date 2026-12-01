@@ -1,9 +1,6 @@
 import Image from "next/image";
 
-const defaultDescription =
-  "Join the hundreds of podcasters amplifying their voices with Wave Productions. If you're ready for a producer who treats your show like it matters, let's work together";
-
-export default function CTA({ description = defaultDescription }: { description?: string }) {
+export default function CTA() {
   return (
     <section id="contact" className="bg-brand-bg py-16 sm:py-24">
       <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -31,7 +28,9 @@ export default function CTA({ description = defaultDescription }: { description?
           </div>
 
           <p className="font-poppins text-white/90 max-w-2xl mx-auto mt-6 mb-8 leading-relaxed">
-            {description}
+            Whether you&apos;re recording your first episode or ready to take an established show further on YouTube
+            and social media, Wave Productions gives you a producer who treats your podcast like it matters, because
+            it does.
           </p>
 
           <a

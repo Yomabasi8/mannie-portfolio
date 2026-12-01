@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 
 const stats = [
-  { value: 50, label: "Happy Clients" },
+  { value: 55, label: "Happy Clients" },
   { value: 400, label: "Episodes Produced" },
-  { value: 5, label: "Years of Experience" },
+  { value: 6, label: "Years of Experience" },
 ];
 
 function AnimatedStat({ value, start }: { value: number; start: boolean }) {

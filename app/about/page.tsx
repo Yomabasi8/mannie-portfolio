@@ -7,7 +7,7 @@ export default function AboutPage() {
     <>
       <AboutHero />
       <AboutContent />
-      <CTA description="Whether you're recording your first episode or ready to take an established show further on YouTube and social media, Wave Productions gives you a producer who treats your podcast like it matters, because it does." />
+      <CTA />
     </>
   );
 }
