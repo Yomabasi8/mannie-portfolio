@@ -128,6 +128,19 @@ export default function ReelSamples({ index }: { index: number }) {
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                   <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
+                  {/* Always-visible play button; swaps to a pause button (shown on hover) while the reel plays */}
+                  <span
+                    aria-hidden
+                    className={`absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-300 ${
+                      isOn ? "opacity-0 group-hover:opacity-100" : "opacity-100"
+                    }`}
+                  >
+                    <span className="w-16 h-16 rounded-full bg-white border-2 border-brand-black-dark shadow-[3px_3px_0px_0px_#3986EA] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                      <svg viewBox="0 0 24 24" className="w-7 h-7 fill-brand-navy">
+                        {isOn ? <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /> : <path d="M8 5v14l11-7z" className="translate-x-[1px]" />}
+                      </svg>
+                    </span>
+                  </span>
                   <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center">
                     <SoundIcon on={isOn} />
                   </span>

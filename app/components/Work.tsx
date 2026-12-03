@@ -3,26 +3,27 @@
 import { useRef, useState } from "react";
 import { TrackCard, type Track } from "./AudioTrackCard";
 
+// First four of the client's ten audio samples (the full list is on /work).
 const tracks: Track[] = [
   {
     title: "The Game Nobody Owned_mixdown",
     gradient: "from-[#2546D6] to-[#0A2A6B]",
-    src: "/audio/The Game Nobody Owned_mixdown.mp3",
+    src: "/audio/1 The Game Nobody Owned_mixdown.mp3",
   },
   {
-    title: "TURP E4 - Benj Miller_mixdown",
+    title: "Who Owns a Virtual Person_mixdown",
     gradient: "from-[#A21CD6] to-[#5B0E9E]",
-    src: "/audio/TURP E4 - Benj Miller_mixdown.mp3",
+    src: "/audio/2 Who Owns a Virtual Person_mixdown.mp3",
   },
   {
-    title: "MDR 391 - Jamie Dykstra_mixdown",
+    title: "Before The Profits - Episode 17_mixdown",
     gradient: "from-[#2546D6] to-[#0A2A6B]",
-    src: "/audio/MDR 391 - Jamie Dykstra_mixdown.mp3",
+    src: "/audio/3 Before The Profits - Episode 17_mixdown_01.mp3",
   },
   {
-    title: "Heartbeats of Kigali S1E2_mixdown",
+    title: "Africa Thesis E1_mixdown",
     gradient: "from-[#A21CD6] to-[#5B0E9E]",
-    src: "/audio/Heartbeats of Kigali S1E2_mixdown.mp3",
+    src: "/audio/4 Africa Thesis E1_mixdown.mp3",
   },
 ];
 

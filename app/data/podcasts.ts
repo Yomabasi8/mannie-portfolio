@@ -9,8 +9,10 @@ export type Podcast = {
   description?: string[];
   /** Platform buttons. Any platform left out is simply not shown. */
   links: Partial<Record<Platform, string>>;
-  /** Optional embedded player shown under the hero. */
-  embed?: { platform: "spotify" | "apple" | "youtube"; url: string };
+  /** Optional embedded player shown under the hero. `heading` overrides the default "Watch/Listen to an Episode". */
+  embed?: { platform: "spotify" | "apple" | "youtube"; url: string; heading?: string };
+  /** Set to false to keep a podcast off the homepage cover grid and the /work Cover Art section (it still gets its own page). */
+  onHomepage?: boolean;
 };
 
 // Order here is the order the covers appear on the homepage.
@@ -85,7 +87,7 @@ export const podcasts: Podcast[] = [
     links: {
       youtube: "https://youtu.be/K1Am_AiCQ-o",
     },
-    embed: { platform: "youtube", url: "https://www.youtube.com/embed/K1Am_AiCQ-o" },
+    embed: { platform: "youtube", url: "https://www.youtube.com/embed/K1Am_AiCQ-o", heading: "Watch a Trailer" },
   },
   {
     slug: "we-making-changes",
@@ -136,6 +138,35 @@ export const podcasts: Podcast[] = [
     },
     embed: { platform: "spotify", url: "https://open.spotify.com/embed/episode/4sfoABdWtdeM0YyRffAriA" },
   },
+  {
+    slug: "the-unity-rock-podcast",
+    name: "The Unity Rock Podcast",
+    cover: "/images/6 Copy of TURP E10 - John Ward.png",
+    hosts: "Clayton Stenson",
+    description: [
+      "This is the podcast where visionaries and integrators come together to share real stories, practical strategies, and hard-earned insights. Hosted by Clayton Stenson, The Unity Guide, the show dives into meaningful conversations with builders and innovators in the EOS community. Each episode explores how vision turns into action, how people bring ideas to life, and what it truly takes to create lasting impact in business and leadership. If you’re interested in authentic conversations with people who are making things happen, follow, subscribe, and join us as we get into the conversation.",
+    ],
+    links: {
+      apple: "https://podcasts.apple.com/ng/podcast/the-unity-rock-podcast/id1873605230",
+      spotify: "https://open.spotify.com/show/6Q5pa7FzFMuDhRvHcVP6Ge",
+    },
+    embed: { platform: "spotify", url: "https://open.spotify.com/embed/episode/0paPREkRCyNzmje7w8vN6o" },
+    // Client asked for it on /clients only; the homepage grid stays at 8 covers.
+    onHomepage: false,
+  },
+];
+
+// Order of the podcasts on the /clients page, as the client listed them.
+export const clientOrder = [
+  "goats-only",
+  "makit-make-sense",
+  "million-dollar-relationship",
+  "we-making-changes",
+  "aint-that-good",
+  "the-unity-rock-podcast",
+  "unserious-podcast",
+  "grieve-with-christ-after-loss",
+  "the-blank-page",
 ];
 
 export function getPodcast(slug: string) {

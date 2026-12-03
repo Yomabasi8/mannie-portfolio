@@ -10,7 +10,7 @@ export default function PodcastPlayer({ embed }: { embed: NonNullable<Podcast["e
           {isVideo ? "See our work" : "Hear our work"}
         </p>
         <h2 className="font-bricolage text-3xl sm:text-4xl font-extrabold text-brand-black-dark tracking-tight text-center mb-8 sm:mb-10">
-          {isVideo ? "Watch an Episode" : "Listen to an Episode"}
+          {embed.heading ?? (isVideo ? "Watch an Episode" : "Listen to an Episode")}
         </h2>
         <div className="rounded-2xl border-2 border-brand-black-dark shadow-[6px_6px_0px_0px_#0A3774] bg-brand-bg p-4 sm:p-6">
           {isVideo ? (

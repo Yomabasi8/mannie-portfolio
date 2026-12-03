@@ -3,6 +3,9 @@ import Link from "next/link";
 import SectionHeading from "./SectionHeading";
 import { podcasts } from "../data/podcasts";
 
+// Same covers as the homepage grid; podcasts marked onHomepage: false (e.g. Unity Rock) are left out.
+const covers = podcasts.filter((p) => p.onHomepage !== false);
+
 export default function CoverArtSamples({ index }: { index: number }) {
   return (
     <section id="cover-art" className="scroll-mt-36 bg-white py-20 sm:py-28">
@@ -16,7 +19,7 @@ export default function CoverArtSamples({ index }: { index: number }) {
 
         {/* Bento grid: first cover is featured large; a call-to-action tile fills the last slot. */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
-          {podcasts.map((podcast, i) => {
+          {covers.map((podcast, i) => {
             const featured = i === 0;
             return (
               <Link

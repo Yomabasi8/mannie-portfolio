@@ -24,7 +24,7 @@ export default function Clients() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-          {podcasts.map((podcast) => (
+          {podcasts.filter((p) => p.onHomepage !== false).map((podcast) => (
             <Link
               key={podcast.slug}
               href={`/podcasts/${podcast.slug}`}

@@ -30,6 +30,7 @@
   --animate-tilt-swing: tilt-swing 1.4s ease-in-out infinite;
   --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-progress: progress 7s linear forwards;
+  --animate-nudge-down: nudge-down 1.4s ease-in-out infinite;
 }
 
 body {
@@ -87,6 +88,11 @@ body {
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nudge-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
 }
 
 @keyframes progress {
