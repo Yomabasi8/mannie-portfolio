@@ -4,16 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import SectionHeading from "./SectionHeading";
 
-type Audiogram = { title: string; show: string; src: string; objectFit: "cover" | "contain" };
+type Audiogram = { title: string; src: string; objectFit: "cover" | "contain" };
 
-// "contain" letterboxes non-vertical videos over a blurred copy of themselves.
+// Titles are the podcast names. "contain" letterboxes non-vertical videos over a blurred copy of themselves.
 const audiograms: Audiogram[] = [
-  { title: "GOATs Only", show: "Audiogram", src: "/videos/2 GOATS ONLY Audiogram.mp4", objectFit: "cover" },
-  { title: "Jamie Dykstra", show: "Million Dollar Relationships · Ep. 391", src: "/videos/MDR 391 - Jamie Dykstra Audiogram.mp4", objectFit: "cover" },
-  { title: "Emily Ransone", show: "The Unity Rock Podcast · S2 E8", src: "/videos/TURP S2 E8 - Emily Ransone Audiogram.mp4", objectFit: "contain" },
-  { title: "Podcast Introduction", show: "IITY Podcast", src: "/videos/IITY Podcast Audiogram Introduction.mp4", objectFit: "contain" },
-  { title: "Wave Productions Teaser", show: "Instagram", src: "/videos/Instagram Wave Productions Teaser.mp4", objectFit: "cover" },
-  { title: "Episode Snippet", show: "S2 E6", src: "/videos/S2 E6 Snippet.mp4", objectFit: "cover" },
+  { title: "GOATs Only", src: "/videos/2 GOATS ONLY Audiogram.mp4", objectFit: "cover" },
+  { title: "Million Dollar Relationship Podcast", src: "/videos/MDR 391 - Jamie Dykstra Audiogram.mp4", objectFit: "cover" },
+  { title: "The Unity Rock Podcast", src: "/videos/TURP S2 E8 - Emily Ransone Audiogram.mp4", objectFit: "contain" },
+  { title: "IITY Podcast", src: "/videos/IITY Podcast Audiogram Introduction.mp4", objectFit: "contain" },
+  { title: "Wave Productions", src: "/videos/Instagram Wave Productions Teaser.mp4", objectFit: "cover" },
+  { title: "The Unserious Podcast", src: "/videos/S2 E6 Snippet.mp4", objectFit: "cover" },
 ];
 
 function PlayIcon() {
@@ -269,10 +269,7 @@ export default function FeaturedAudiograms({ index }: { index: number }) {
         <div className="mt-8 sm:mt-10 flex items-center justify-center gap-5 sm:gap-8">
           <Arrow dir="prev" onClick={() => select(active - 1)} />
           <div key={active} className="min-w-0 w-[220px] sm:w-[320px] text-center motion-safe:animate-fade-up" aria-live="polite">
-            <p className="font-jetbrains text-[11px] sm:text-xs tracking-widest uppercase text-brand-black-light/60">
-              {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")} · {current.show}
-            </p>
-            <p className="font-bricolage text-xl sm:text-2xl font-extrabold text-brand-black-dark mt-1 truncate">{current.title}</p>
+            <p className="font-bricolage text-xl sm:text-2xl font-extrabold text-brand-black-dark leading-tight">{current.title}</p>
           </div>
           <Arrow dir="next" onClick={() => select(active + 1)} />
         </div>
